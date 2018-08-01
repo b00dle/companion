@@ -7,6 +7,7 @@
 #include <QJsonArray>
 
 #include "sound_file/list_view_dialog.h"
+#include "misc/volume_mapper.h"
 
 namespace Tile {
 
@@ -32,8 +33,9 @@ PlaylistTile::PlaylistTile(QGraphicsItem *parent)
 
 PlaylistTile::~PlaylistTile()
 {
-    delete playlist_;
-    playlist_ = 0;
+    playlist_->deleteLater();
+    if(playlist_settings_widget_)
+        playlist_settings_widget_->deleteLater();
 }
 
 
@@ -93,26 +95,24 @@ void PlaylistTile::receiveExternalData(const QMimeData *data)
 void PlaylistTile::receiveWheelEvent(QWheelEvent *event)
 {
     Playlist::MediaPlaylist* pl = player_->getCustomPlaylist();
-    Playlist::Settings* settings = pl->getSettings();
+    Playlist::Settings settings = pl->getSettings();
 
-    int volume = settings->volume;
+    int log_volume = VolumeMapper::linearToLogarithmic(settings.volume);
     if (event->delta() < 0) {
-        volume -= 3;
-        if (volume < 0) {
-            volume = 0;
-        }
+        log_volume -= 3;
+        if (log_volume < 0)
+            log_volume = 0;
     }
     else if(event->delta() >= 0) {
-        volume += 3;
-        if (volume > 100){
-            volume = 100;
-        }
+        log_volume += 3;
+        if (log_volume > 100)
+            log_volume = 100;
     }
 
-    settings->volume = volume;
-    if (pl->setSettings(settings)) {
-        emit wheelChangedVolume(volume);
-    }
+    settings.volume = VolumeMapper::logarithmicToLinear(log_volume);
+    pl->setSettings(settings);
+
+    emit wheelChangedVolume(settings.volume);
 }
 
 bool PlaylistTile::addMedia(int record_id)
@@ -233,13 +233,13 @@ bool PlaylistTile::setFromJsonObject(const QJsonObject &obj)
             return false;
         //to do: no pointer needed
         Playlist::Settings* settings = Misc::JsonMimeDataParser::toPlaylistSettings(s_obj);
-        bool success = playlist_->setSettings(settings);
-        if(!success) {
+        if(!settings) {
             qDebug() << "FAILURE: Could not set Playlist Settings from JSON";
             qDebug() << " > " << s_obj;
         }
-        settings = 0;
+        playlist_->setSettings(*settings);
         delete settings;
+        settings = 0;
     }
 
     return true;
@@ -314,26 +314,22 @@ void PlaylistTile::changedCustomPlayerActivation(bool state)
 
 void PlaylistTile::onConfigurePlaylist()
 {
-    // TODO: life cycle management
-    playlist_settings_widget_ = new Playlist::SettingsWidget(playlist_);
-    playlist_settings_widget_->setObjectName("PlaylistSettingsWidget");
-    //QPoint widget_size = QPoint(playlist_settings_widget_->geometry().size().width()/2,
-    //                            playlist_settings_widget_->geometry().size().height()/2);
-    //QPoint widget_pos = QCursor::pos() - widget_size;
-    playlist_settings_widget_->move(QCursor::pos() - QPoint(170,170));
-    playlist_settings_widget_->show();
-
-    connect(playlist_settings_widget_, SIGNAL(closed()),
-            this, SLOT(closePlaylistSettings()));
-
-    connect(playlist_settings_widget_, SIGNAL(saved(Playlist::Settings*)),
-            this, SLOT(savePlaylistSettings(Playlist::Settings*)));
-
-    connect(playlist_settings_widget_, SIGNAL(volumeSettingsChanged(int)),
-            player_, SLOT(mediaVolumeChanged(int)) );
-
-    connect(this, SIGNAL(wheelChangedVolume(int)),
-            player_, SLOT(mediaVolumeChanged(int)));
+    Playlist::Settings s = playlist_->getSettings();
+    s.name = getName();
+    if(!playlist_settings_widget_) {
+        playlist_settings_widget_ = new Playlist::SettingsWidget(s);
+        playlist_settings_widget_->setWindowTitle(tr("Playback Settings"));
+        playlist_settings_widget_->move(QCursor::pos() - QPoint(170,170));
+        connect(playlist_settings_widget_, SIGNAL(closed()),
+                this, SLOT(closePlaylistSettings()));
+        connect(playlist_settings_widget_, &Playlist::SettingsWidget::saved,
+                this, &PlaylistTile::savePlaylistSettings);
+        connect(playlist_settings_widget_, SIGNAL(volumeSettingsChanged(int)),
+                player_, SLOT(mediaVolumeChanged(int)));
+        connect(this, &PlaylistTile::wheelChangedVolume,
+                playlist_settings_widget_, &Playlist::SettingsWidget::onExternalVolumeChanged);
+    }
+    playlist_settings_widget_->popOpen();
 }
 
 void PlaylistTile::onContents()
@@ -360,42 +356,23 @@ void PlaylistTile::mouseReleaseEvent(QGraphicsSceneMouseEvent *e)
 
 void PlaylistTile::closePlaylistSettings()
 {
-    playlist_settings_widget_->hide();
-
-    disconnect(playlist_settings_widget_,SIGNAL(volumeSettingsChanged(int)),
-               player_,SLOT(mediaVolumeChanged(int)) );
-
-    disconnect(playlist_settings_widget_, SIGNAL(closed() ),
-            this, SLOT(closePlaylistSettings() ));
-
-    disconnect(playlist_settings_widget_, SIGNAL( saved(Playlist::Settings*) ),
-            this, SLOT(savePlaylistSettings(Playlist::Settings*) ));
-
     playlist_settings_widget_->deleteLater();
+    playlist_settings_widget_ = 0;
 }
 
-void PlaylistTile::savePlaylistSettings(Playlist::Settings* settings)
+void PlaylistTile::savePlaylistSettings(const Playlist::Settings &settings)
 {
-    if(settings->name.size() > 0 && name_.compare(settings->name) != 0)
-        setName(settings->name);
-    if(settings->image_path.size() > 0)
-        loadOverlayPixmap(settings->image_path);
+    if(settings.name.size() > 0 && name_.compare(settings.name) != 0)
+        setName(settings.name);
+    if(settings.image_path.size() > 0)
+        loadOverlayPixmap(settings.image_path);
     else
         clearOverlayPixmap();
 
     playlist_->setSettings(settings);
     playlist_settings_widget_->hide();
-
-    disconnect(playlist_settings_widget_,SIGNAL(volumeSettingsChanged(int)),
-               player_,SLOT(mediaVolumeChanged(int)) );
-
-    disconnect(playlist_settings_widget_, SIGNAL(closed() ),
-            this, SLOT(closePlaylistSettings() ));
-
-    disconnect(playlist_settings_widget_, SIGNAL( saved(Playlist::Settings*)),
-            this, SLOT(savePlaylistSettings(Playlist::Settings*)));
-
     playlist_settings_widget_->deleteLater();
+    playlist_settings_widget_ = nullptr;
 }
 
 void PlaylistTile::createContextMenu()
