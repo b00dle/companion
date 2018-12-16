@@ -23,6 +23,8 @@ public:
 
     virtual void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget);
 
+    virtual void receiveWheelEvent(QWheelEvent *event);
+
     /**
      * Parses all tiles in scene to JSON object.
     */
@@ -36,6 +38,8 @@ public:
     void clearTiles();
 
     void addTiles(QList<BaseTile*> const& tiles);
+
+    QList<BaseTile*> const getTiles() const;
 
     /**
      * Hand mime data such as drop data to tile.
