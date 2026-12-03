@@ -44,7 +44,11 @@ powershell -ExecutionPolicy Bypass -File installer\build-windows.ps1 -QtRoot C:\
 | [SETUP.md](SETUP.md) | Setup and build guide |
 | [AGENTS.md](AGENTS.md) | Notes for AI coding agents |
 
-The history of the original repositories (companion-qt-tool, companion-qt-sockets, companion-qtuio, companion-db-utility, companion-sqlalchemy-models, companion-db-migrations) is kept; each lives on in its folder.
+## History
+
+This repository merges the six original repositories of the [Children of Gazimba](https://github.com/children-of-gazimba) organisation: companion-qt-tool (`app/`), companion-qt-sockets (`libs/sockets/`), companion-qtuio (`libs/qtuio/`), companion-db-utility (`db/`), companion-sqlalchemy-models (`db/database/`) and companion-db-migrations (`db/migrations/`). Their commits and authors are kept, from the `develop` line of each repository.
+
+**The original history was culled for security before publishing.** Removed from every commit: a vendored copy of the third-party QtWebApp library, which included a demo private key, and any credential files (`*secret.json`, `*.key`, `*.pem`). Unmerged feature branches were not carried over. Commit hashes therefore differ from the original repositories, and commits from October 2017 to May 2018, when the app still used QtWebApp, no longer build.
 
 ## Status
 
@@ -52,7 +56,16 @@ Legacy software, kept buildable. Windows is built and tested (Qt 5.15.2, MinGW 8
 
 ## Credits
 
-Written by the Children of Gazimba team; commit authors include b00dle, sebastianWV, Hagen Hiller, basticirca and EphTron.
+Companion was made 2016–2019 by the Children of Gazimba team:
+
+| Person | GitHub | Commit names | Work |
+|--------|--------|--------------|------|
+| Sebastian Mühlhaus (formerly Stickert) | [@b00dle](https://github.com/b00dle) | b00dle, sebastianWV, basticirca, basti_circa | Lead developer: app, tiles and audio, database, remote, installer |
+| Hagen Hiller | [@hG3n](https://github.com/hG3n) | Hagen Hiller | Spotify integration, image browser and thumbnails, interactive maps, networking (`libs/sockets`), TUIO input (`libs/qtuio`) |
+| Ephraim | [@EphTron](https://github.com/EphTron) | EphTron, Ephra | Linux port, playlist settings, database setup |
+| wassabivl | – | wassabivl | Map shapes and token colours, TUIO menu (2018) |
+
+The UIST 2018 paper *Companion – A Software Toolkit for Digitally Aided Pen-and-Paper Tabletop Roleplaying* is by Sebastian Stickert, Hagen Hiller and Florian Echtler (Bauhaus-Universität Weimar).
 
 ## Licence
 
