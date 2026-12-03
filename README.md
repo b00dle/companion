@@ -33,6 +33,21 @@ Companion supports the [Spotify API](https://developer.spotify.com/documentation
 
 Last, you will have to install [Qt Creator](https://www.qt.io/download) to build and run the project. Make sure to install the latest version of Qt when running the Qt installer and also ensure the MinGW compiler kit is installed (to be sure install 32bit as well as 64bit). These options will be available under the component selection of the Qt installer. the companion-qt-tool repo contains a .pro file you can open within Qt creator. Choose your compiler kit (MinGW 32bit was used and verified on Windows & Linux) and configure. Then simply build & run in the Qt Creator IDE.
 
+### Building on Windows (Qt 5.15, installer)
+
+The app builds with Qt 5.15.2 and MinGW 8.1 64-bit (verified 2026-12). Without a Qt account, get the toolchain with [aqtinstall](https://github.com/miurahr/aqtinstall), and [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the installer:
+```
+pip install aqtinstall
+python -m aqt install-qt windows desktop 5.15.2 win64_mingw81 -m qtnetworkauth -O C:\Qt
+python -m aqt install-tool windows desktop tools_mingw qt.tools.win64_mingw810 -O C:\Qt
+winget install JRSoftware.InnoSetup
+```
+Then, from the repo root (with submodules initialised):
+```
+powershell -ExecutionPolicy Bypass -File installer\build-windows.ps1 -QtRoot C:\Qt -Version 1.0.0
+```
+This builds the app, collects the Qt runtime into `build-win64\dist` (a portable app folder) and writes `build-win64\installer\companion-setup-<version>-win64.exe`. The installer works per user without admin rights. On first start the app copies the empty database (`installer\companion.db`) to `%LOCALAPPDATA%\CoG\companion`; uninstalling asks before removing it. Without `src\_RES\spotify_credentials.json` the script compiles in an empty one, so Spotify tiles stay off.
+
 ### Database
 
 For most intents and purposes you will not have to interface with any of the the database git repos. *(Internal) If you use Windows, an up-to-date db will be distributed with the recent installer.* On OSX and Linux, just contact someone who already has a copy of an empty database and put it at the respective database location. For Windows this path is `C:\Users\<username>\AppData\Local\CoG\companion`. Under Mac & Linux it will be `<companion-qt-repo>\..\companion-shared-files`

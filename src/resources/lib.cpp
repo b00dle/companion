@@ -19,6 +19,20 @@ void Lib::init()
     DATABASE_PATH = "/../../companion-shared-files/companion.db";
 #else
     DATABASE_PATH = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QString("CoG/companion/companion.db"));
+    if(DATABASE_PATH.isEmpty()) {
+        // first start: copy the empty database shipped next to the executable
+        // into the user's data folder (%LOCALAPPDATA%\CoG\companion)
+        QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/CoG/companion";
+        QDir().mkpath(dir);
+        QString target = dir + "/companion.db";
+        QString source = QCoreApplication::applicationDirPath() + "/companion.db";
+        if(QFile::copy(source, target)) {
+            QFile::setPermissions(target, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser);
+            DATABASE_PATH = target;
+        } else {
+            qWarning() << "Could not create database from template" << source;
+        }
+    }
 #endif
 //DATABASE_PATH = "../../../../companion-shared-files/companion.db";
 
