@@ -181,6 +181,7 @@ const QJsonObject JsonMimeDataParser::toJsonObject(const PlaylistSettings& setti
     obj.insert("min_interval_val", QJsonValue(settings.min_delay_interval));
     obj.insert("max_interval_val", QJsonValue(settings.max_delay_interval));
     obj.insert("volume", QJsonValue(settings.volume));
+    obj.insert("image_path", QJsonValue(settings.image_path));
 
     return obj;
 
@@ -210,10 +211,14 @@ PlaylistSettings* JsonMimeDataParser::toPlaylistSettings(const QJsonObject& obj)
         set->max_delay_interval = obj["max_interval_val"].toInt();
     }
     else if(obj["interval_flag"] == false) {
-        set->interval_flag = true;
+        set->interval_flag = false;
         set->min_delay_interval = obj["min_interval_val"].toInt();
         set->max_delay_interval = obj["max_interval_val"].toInt();
     }
+
+    // set the tile's picture (optional; projects before 0.77.23 have none)
+    if(obj.contains("image_path") && obj["image_path"].isString())
+        set->image_path = obj["image_path"].toString();
 
     //set volume
     if(obj["volume"].toInt() <= 100 && obj["volume"].toInt() >= 0) {

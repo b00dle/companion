@@ -1,4 +1,6 @@
 #include "playlist_tile.h"
+
+#include <QFileInfo>
 #include "resources/lib.h"
 
 #include <QGraphicsScene>
@@ -261,6 +263,9 @@ bool PlaylistTile::setFromJsonObject(const QJsonObject &obj)
             return false;
         }
         playlist_->setSettings(*settings);
+        // show the tile's picture; a file that is gone leaves the default background
+        if(settings->image_path.size() > 0 && QFileInfo::exists(settings->image_path))
+            loadOverlayPixmap(settings->image_path);
         delete settings;
         settings = 0;
     }

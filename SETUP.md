@@ -24,7 +24,7 @@ No Qt account is needed: [aqtinstall](https://github.com/miurahr/aqtinstall) dow
 ## 1. Clone
 
 ```powershell
-git clone https://github.com/<owner>/companion.git
+git clone https://github.com/b00dle/companion.git
 cd companion
 ```
 
@@ -76,16 +76,16 @@ $p | Stop-Process
 
 ```powershell
 winget install JRSoftware.InnoSetup
-powershell -ExecutionPolicy Bypass -File installer\build-windows.ps1 -QtRoot $QtRoot -Version 1.0.0
+powershell -ExecutionPolicy Bypass -File installer\build-windows.ps1 -QtRoot $QtRoot -Version 0.77.23
 ```
 
-**Check:** the output contains `Successful compile`, the last line is `Built <repo>\build-win64\installer\companion-setup-1.0.0-win64.exe`, and that file is about 14 MB.
+**Check:** the output contains `Successful compile`, the last line is `Built <repo>\build-win64\installer\companion-setup-0.77.23-win64.exe`, and that file is about 14 MB.
 
 What the installer does: installs per user into `%LOCALAPPDATA%\Programs\Companion` without admin rights (users may choose "all users" instead), adds a start menu entry and, if ticked, a desktop shortcut. Uninstalling removes the app and asks whether to also remove the library database in `%LOCALAPPDATA%\CoG\companion`; a silent uninstall keeps it.
 
 Test it without clicking:
 ```powershell
-$setup = "$PWD\build-win64\installer\companion-setup-1.0.0-win64.exe"
+$setup = "$PWD\build-win64\installer\companion-setup-0.77.23-win64.exe"
 $app = "$env:LOCALAPPDATA\Programs\Companion"
 Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/CURRENTUSER','/NORESTART','/MERGETASKS="!desktopicon"' -Wait
 Test-Path "$app\companion-desktop.exe"   # True

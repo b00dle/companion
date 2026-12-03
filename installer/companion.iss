@@ -1,9 +1,9 @@
 ; Inno Setup script for the Companion desktop app (Windows, 64-bit).
 ; Built by installer\build-windows.ps1, which stages the app into build-win64\dist first.
-; Compile by hand: ISCC.exe /DAppVersion=1.0.0 installer\companion.iss
+; Compile by hand: ISCC.exe /DAppVersion=0.77.23 installer\companion.iss
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "0.77.23"
 #endif
 #define AppName "Companion"
 #define AppExe "companion-desktop.exe"

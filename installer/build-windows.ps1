@@ -4,7 +4,7 @@
 # (see SETUP.md for how to install them without a Qt account).
 #
 # Usage, from the repository root in PowerShell:
-#   powershell -ExecutionPolicy Bypass -File installer\build-windows.ps1 -QtRoot C:\Qt [-Version 1.0.0] [-SkipInstaller] [-Clean] [-Spotify]
+#   powershell -ExecutionPolicy Bypass -File installer\build-windows.ps1 -QtRoot C:\Qt [-Version 0.77.23] [-SkipInstaller] [-Clean] [-Spotify]
 #
 #   -SkipInstaller  build the portable app folder only (build-win64\dist)
 #   -Clean          delete build-win64 first (use this for a verification build)
@@ -17,7 +17,7 @@
 
 param(
     [string]$QtRoot = "C:\Qt",
-    [string]$Version = "1.0.0",
+    [string]$Version = "0.77.23",
     [string]$Iscc = "",
     [switch]$SkipInstaller,
     [switch]$Clean,
