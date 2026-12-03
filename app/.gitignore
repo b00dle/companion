@@ -1,0 +1,30 @@
+*.Debug
+*.Release
+*.db
+*.pyc
+dsamediacontrolkit.db
+dsa_media_control_kit.db
+pip-selfcheck.json
+
+*.o
+*.exe
+*.user
+
+TestSounds/
+TestProjects/
+*.mp3
+*.wav
+*.ogg
+*.wma
+
+# exclude version dependent qt build dirs (e.g. build-DsaMediaControlKit-Desktop_Qt_5_6_0_MinGW_32bit-Debug)
+build*/
+
+env/
+
+# don't include spotify api credentials to git
+src/_RES/spotify_credentials.json
+src/_RES/pinterest_credentials.json
+
+# empty library database template shipped with the Windows installer
+!installer/companion.db
