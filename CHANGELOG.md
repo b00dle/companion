@@ -8,6 +8,8 @@ First open-source release of Companion, the 2016–2019 desktop toolkit, merged 
 - Windows installer: per user, no admin rights; the app creates its library database in `%LOCALAPPDATA%\CoG\companion` on first start; uninstalling asks before removing it.
 - The six original repositories are merged with their history (see [README.md](README.md#history)); the submodules are gone.
 - Spotify integration is outdated and left out of the default build (it needs a GPL-only Qt module); see [SETUP.md](SETUP.md#spotify-optional-outdated).
+- Opening a damaged project file no longer crashes the app; it reports that the file holds no valid project.
+- On Windows, the open and save dialogs start in the Documents folder instead of a folder from the 2018 development setup.
 - Fix for Linux and macOS builds: the database API class had an outdated name (untested).
 - Licence: MIT, with the third-party notices and licence texts shipped in the binary.
 - Windows only for now; Linux and macOS are untested.

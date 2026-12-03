@@ -195,7 +195,7 @@ bool PlaylistTile::setFromJsonObject(const QJsonObject &obj)
                 continue;
 
             TableRecord* rec = JsonMimeDataParser::toTableRecord(sound_obj);
-            if(rec->index != SOUND_FILE) {
+            if(!rec || rec->index != SOUND_FILE) {
                 delete rec;
                 continue;
             }
@@ -258,6 +258,7 @@ bool PlaylistTile::setFromJsonObject(const QJsonObject &obj)
         if(!settings) {
             qDebug() << "FAILURE: Could not set Playlist Settings from JSON";
             qDebug() << " > " << s_obj;
+            return false;
         }
         playlist_->setSettings(*settings);
         delete settings;

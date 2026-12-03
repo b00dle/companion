@@ -4,6 +4,8 @@
 
 Companion is a desktop toolkit for game masters of pen & paper role-playing games. It keeps the digital side of a session in the background: sounds, images and maps are laid out as **tiles** (buttons that play or show something) on a **canvas**, and the game master triggers them with a click or a hotkey while the game goes on.
 
+![Companion: the sound library on the left, sound tiles with hotkeys on the canvas](docs/screenshot.png)
+
 Built 2016–2019 with Qt and C++ by a small team, Children of Gazimba (CoG). The concept and a user study are in the [UIST 2018 poster paper](https://doi.org/10.1145/3266037.3266097). This repository is the complete, buildable source, released as open source. Its ideas live on in the newer products at [companion.digital](https://companion.digital).
 
 ## Features

@@ -33,6 +33,8 @@ void Lib::init()
             qWarning() << "Could not create database from template" << source;
         }
     }
+    // open and save dialogs start in the user's documents folder
+    DEFAULT_PROJECT_PATH = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
 #endif
 //DATABASE_PATH = "../../../../companion-shared-files/companion.db";
 
