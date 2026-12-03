@@ -88,13 +88,33 @@ Start-Process "$env:LOCALAPPDATA\Programs\Companion\unins000.exe" -ArgumentList 
 ```
 Afterwards remove `%LOCALAPPDATA%\CoG` if it did not exist before you started.
 
-## Spotify (optional)
+## Spotify (optional, outdated)
 
-Spotify credentials are compiled into the app. Without them the build script creates an empty `app\src\_RES\spotify_credentials.json` and Spotify tiles stay off. To enable them, create a Spotify developer app and put its keys into that file before building (the file is ignored by git; never commit it):
-```json
-{ "client_id": "<your client id>", "client_secret": "<your client secret>" }
-```
-The code targets the Spotify Web API as it was in 2018; it may need updates.
+> **Status (checked December 2026): the Spotify integration is written against the Spotify Web API of 2018 and is most likely broken today.** It has not been tested with a current Spotify account. Fixing it is a good first contribution; see [Help wanted](README.md#help-wanted) in the README.
+
+What the code does (`app/src/spotify/`): it logs in with the OAuth 2.0 authorization code flow (client ID and secret, Qt Network Authorization), receives the callback on `http://127.0.0.1:8080/`, loads dropped playlists and tracks, and remote-controls playback on the user's active Spotify device (`me/player/play`, `pause`, `next`, `previous`, `repeat`, `shuffle`, `volume`).
+
+What changed at Spotify since 2018 (per the [Spotify for Developers](https://developer.spotify.com/) docs and blog, as of December 2026):
+
+| Area | Today | Effect on Companion |
+|------|-------|---------------------|
+| Playlists | `GET /users/{user_id}/playlists/{playlist_id}` and `GET /playlists/{id}/tracks` are gone; the replacement `GET /playlists/{id}/items` returns items only for playlists the user owns or collaborates on. Spotify-owned editorial and algorithmic playlists are closed to new apps since November 2024. | Loading playlist tiles very likely fails. Needs a port to the current endpoints (`spotify_remote_controller.cpp`). |
+| Scopes | `user-read-birthdate` no longer exists; the app still requests it (`spotify_authenticator.cpp`). | Login may be rejected. Request only the scopes in use. |
+| Redirect URIs | Plain HTTP is allowed only for loopback literals (`http://127.0.0.1:PORT`), not `localhost`. | The app's `http://127.0.0.1:8080/` is still valid. |
+| Auth flow | Authorization code with client secret still works; PKCE is recommended for desktop apps. | Works, but a public binary must never contain a secret. A port to PKCE (Qt 6.8+) or a per-user client ID setting would fix that. |
+| Developer apps | Development mode allows few users (five allow-listed accounts), the app owner needs Premium, and extended quota is only for organisations. | Everyone builds with their own Spotify developer app. |
+| Playback control | The player endpoints still exist and need Spotify Premium and an active device. | Playback control should still work once login does. |
+
+To try it anyway:
+
+1. Create an app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard), select the Web API, and add the redirect URI `http://127.0.0.1:8080/`. Add your Spotify account under User Management.
+2. Put its keys into `app\src\_RES\spotify_credentials.json` before building (the file is ignored by git; never commit it, and never share a binary built with it):
+   ```json
+   { "client_id": "<your client id>", "client_secret": "<your client secret>" }
+   ```
+3. Build (step 3), start the Spotify app on the same account so there is an active device, then drop a Spotify playlist or track link onto the canvas.
+
+Without the file the build script compiles in an empty one, and Spotify tiles stay off.
 
 ## The library database
 

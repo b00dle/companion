@@ -15,7 +15,7 @@ Built 2016–2019 with Qt and C++ by a small team (Children of Gazimba). The con
 - **Images and maps:** an image display for a second screen facing the players, with hover thumbnails so the game master can preview safely; map tokens with a fog of war that clears along each token's path.
 - **Tangibles:** physical tokens and touch input via TUIO (touch tables, tracked tokens).
 - **Remote:** an Android remote finds the desktop app in the local network, receives the project and toggles tiles (the Android app is not part of this repository).
-- **Spotify tiles:** play Spotify playlists and tracks. Needs your own Spotify API credentials at build time and is off in the prebuilt binary.
+- **Spotify tiles:** play Spotify playlists and tracks. Written for the Spotify Web API of 2018 and most likely broken today (see [Help wanted](#help-wanted)); needs your own Spotify API credentials at build time and is off in the prebuilt binary.
 
 ## Download
 
@@ -54,7 +54,17 @@ This repository merges the six original repositories of the [Children of Gazimba
 
 ## Status
 
-Legacy software, kept buildable. Windows is built and tested (Qt 5.15.2, MinGW 8.1, 64-bit). Linux and macOS builds worked in 2018 but are untested today; see [SETUP.md](SETUP.md#linux-and-macos). Issues and pull requests that keep it building are welcome; new ideas go into the products at [companion.digital](https://companion.digital).
+Legacy software, kept buildable. Windows is built and tested (Qt 5.15.2, MinGW 8.1, 64-bit). Linux and macOS builds worked in 2018 but are untested today; see [SETUP.md](SETUP.md#linux-and-macos). Issues and pull requests are welcome, see [Help wanted](#help-wanted); new ideas go into the products at [companion.digital](https://companion.digital).
+
+## Help wanted
+
+Companion is old and maintained only to keep it building. Contributions from the community are welcome, especially:
+
+- **Spotify integration:** it targets the Spotify Web API of 2018. Playlist endpoints, scopes and developer-app rules have changed since; [SETUP.md](SETUP.md#spotify-optional-outdated) lists what changed and where the code lives. A port to the current API, ideally with PKCE so no client secret is compiled in, would bring Spotify tiles back.
+- **Linux and macOS builds:** untested since 2018.
+- **Qt 6:** the app builds on Qt 5.15, which is out of support.
+
+Open an issue before larger changes, and keep [SETUP.md](SETUP.md) true when the build changes.
 
 ## Credits
 
