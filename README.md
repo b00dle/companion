@@ -4,7 +4,9 @@
 
 Companion is a desktop toolkit for game masters of pen & paper role-playing games. It keeps the digital side of a session in the background: sounds, images and maps are laid out as **tiles** (buttons that play or show something) on a **canvas**, and the game master triggers them with a click or a hotkey while the game goes on.
 
-![Companion: the sound library on the left, sound tiles with hotkeys on the canvas](docs/screenshot.png)
+[![Companion in 2018: a dungeon map projected onto a touch table with a tracked token, the desktop app beside it. Click to watch the video.](docs/video-table.jpg)](https://companion.digital/open-source#video)
+
+**Video:** the 2018 interaction video shown with the UIST '18 poster (4½ minutes, from building sound tiles to a touch table with tracked tokens): [watch it on companion.digital](https://companion.digital/open-source#video), with chapters, or [download the MP4](https://companion.digital/media/companion-uist-2018.mp4) (46 MB).
 
 Built 2016–2019 with Qt and C++ by a small team, Children of Gazimba (CoG). The concept and a user study are in the [UIST 2018 poster paper](https://doi.org/10.1145/3266037.3266097). This repository is the complete, buildable source, released as open source. Its ideas live on in the newer products at [companion.digital](https://companion.digital).
 
@@ -18,6 +20,19 @@ Built 2016–2019 with Qt and C++ by a small team, Children of Gazimba (CoG). Th
 - **Tangibles:** physical tokens and touch input via TUIO (touch tables, tracked tokens).
 - **Remote:** the app can host a session in the local network for a remote control app ([protocol](app/README.md#remote-protocol)). The Android remote of 2018 was never published and is not part of this repository.
 - **Spotify tiles:** written for the Spotify Web API of 2018 and most likely broken today. Not included in the prebuilt binary; see [Status and help wanted](#status-and-help-wanted).
+
+## In pictures
+
+| | |
+|---|---|
+| ![Three groups of sound tiles on the canvas, the library with categories on the left](docs/video-groups.jpg) | ![The Android remote asks to connect to the Companion host it found in the network](docs/video-remote.jpg) |
+| Groups of sound tiles (video 1:02) | The 2018 Android remote finds the desktop app (2:26) |
+| ![A dungeon map in the Companion Stage window, the screen facing the players](docs/video-map.jpg) | ![Registering a tracked token while the map is projected onto a touch table](docs/video-table.jpg) |
+| A map on the players' screen (3:08) | A touch table with a tracked token via TUIO (3:56) |
+
+Today's build, 0.77.23, with a demo library:
+
+![Companion 0.77.23: the sound library on the left, sound tiles with hotkeys on the canvas](docs/screenshot.png)
 
 ## First steps
 
@@ -74,10 +89,12 @@ Companion was made 2016–2019 by the Children of Gazimba team:
 |--------|--------|--------------|------|
 | Sebastian Mühlhaus (formerly Stickert) | [@b00dle](https://github.com/b00dle) | b00dle, sebastianWV, basticirca, basti_circa | Lead developer: app, tiles and audio, interactive maps, Spotify, networking and remote, TUIO tracking, database, installer |
 | Hagen Hiller | [@hG3n](https://github.com/hG3n) | Hagen Hiller | TUIO input (`libs/qtuio`), Spotify integration (started it), image browser and thumbnails, map tokens, networking |
-| Ephraim | [@EphTron](https://github.com/EphTron) | EphTron, Ephra | Linux port, Python 3 support for the database tools |
+| Ephraim Schott | [@EphTron](https://github.com/EphTron) | EphTron, Ephra | Linux port, Python 3 support for the database tools |
 | wassabivl | – | wassabivl | Map shapes and token colours, TUIO menu (2018) |
 
 Many thanks to Florian Echtler (Bauhaus-Universität Weimar) for supporting the project as academic supervisor.
+
+The 2018 interaction video: camera and editing by Lucas Zimmermann, Sebastian Stickert and Hagen Hiller. Its music credits are in the video's end titles.
 
 The paper is by Sebastian Stickert, Hagen Hiller and Florian Echtler (Bauhaus-Universität Weimar). To cite it:
 
