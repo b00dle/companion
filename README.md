@@ -67,6 +67,8 @@ Companion was made 2016–2019 by the Children of Gazimba team:
 | Ephraim | [@EphTron](https://github.com/EphTron) | EphTron, Ephra | Linux port, playlist settings, database setup |
 | wassabivl | – | wassabivl | Map shapes and token colours, TUIO menu (2018) |
 
+Many thanks to Florian Echtler (Bauhaus-Universität Weimar) for supporting the project as academic supervisor.
+
 The paper is by Sebastian Stickert, Hagen Hiller and Florian Echtler (Bauhaus-Universität Weimar). To cite it:
 
 > Sebastian Stickert, Hagen Hiller and Florian Echtler. 2018. [Companion – A Software Toolkit for Digitally Aided Pen-and-Paper Tabletop Roleplaying](https://doi.org/10.1145/3266037.3266097). In *Adjunct Proceedings of the 31st Annual ACM Symposium on User Interface Software and Technology (UIST '18 Adjunct)*, Berlin, Germany. ACM.
