@@ -23,16 +23,10 @@ Built 2016–2019 with Qt and C++ by a small team, Children of Gazimba (CoG). Th
 
 ## In pictures
 
-| | |
-|---|---|
-| ![Three groups of sound tiles on the canvas, the library with categories on the left](docs/video-groups.jpg) | ![The Android remote asks to connect to the Companion host it found in the network](docs/video-remote.jpg) |
-| Groups of sound tiles (video 1:02) | The 2018 Android remote finds the desktop app (2:26) |
-| ![A dungeon map in the Companion Stage window, the screen facing the players](docs/video-map.jpg) | ![Registering a tracked token while the map is projected onto a touch table](docs/video-table.jpg) |
-| A map on the players' screen (3:08) | A touch table with a tracked token via TUIO (3:56) |
-
-Today's build, 0.77.23, with a demo library:
-
-![Companion 0.77.23: the sound library on the left, sound tiles with hotkeys on the canvas](docs/screenshot.png)
+| | | |
+|---|---|---|
+| ![Three groups of sound tiles on the canvas, the library with categories on the left](docs/video-groups.jpg) | ![The Android remote asks to connect to the Companion host it found in the network](docs/video-remote.jpg) | ![A dungeon map in the Companion Stage window, the screen facing the players](docs/video-map.jpg) |
+| Groups of sound tiles (video 1:02) | The 2018 Android remote finds the desktop app (2:26) | A map on the players' screen (3:08) |
 
 ## First steps
 
