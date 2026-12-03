@@ -1,8 +1,10 @@
 # Companion
 
+**Website:** [companion.digital](https://companion.digital) · **Paper:** [UIST 2018 poster paper](https://doi.org/10.1145/3266037.3266097) · **Download:** [releases](../../releases)
+
 Companion is a desktop toolkit for game masters of pen & paper role-playing games. It keeps the digital side of a session in the background: sound scapes, images and interactive maps are prepared on a canvas and played with a click or a hotkey while the game goes on.
 
-Built 2016–2019 with Qt and C++ by a small team (Children of Gazimba). The concept and a user study are in the [UIST 2018 poster paper](https://dl.acm.org/citation.cfm?id=3266097). This repository is the complete, buildable source, released as open source. Its ideas live on in the newer products at [companion.digital](https://companion.digital).
+Built 2016–2019 with Qt and C++ by a small team (Children of Gazimba). The concept and a user study are in the [UIST 2018 poster paper](https://doi.org/10.1145/3266037.3266097). This repository is the complete, buildable source, released as open source. Its ideas live on in the newer products at [companion.digital](https://companion.digital).
 
 ## Features
 
@@ -65,7 +67,9 @@ Companion was made 2016–2019 by the Children of Gazimba team:
 | Ephraim | [@EphTron](https://github.com/EphTron) | EphTron, Ephra | Linux port, playlist settings, database setup |
 | wassabivl | – | wassabivl | Map shapes and token colours, TUIO menu (2018) |
 
-The UIST 2018 paper *Companion – A Software Toolkit for Digitally Aided Pen-and-Paper Tabletop Roleplaying* is by Sebastian Stickert, Hagen Hiller and Florian Echtler (Bauhaus-Universität Weimar).
+The paper is by Sebastian Stickert, Hagen Hiller and Florian Echtler (Bauhaus-Universität Weimar). To cite it:
+
+> Sebastian Stickert, Hagen Hiller and Florian Echtler. 2018. [Companion – A Software Toolkit for Digitally Aided Pen-and-Paper Tabletop Roleplaying](https://doi.org/10.1145/3266037.3266097). In *Adjunct Proceedings of the 31st Annual ACM Symposium on User Interface Software and Technology (UIST '18 Adjunct)*, Berlin, Germany. ACM.
 
 ## Licence
 
