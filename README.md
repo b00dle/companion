@@ -54,7 +54,7 @@ Windows 10 or 11, 64-bit (tested on Windows 11): get `companion-setup-<version>-
 
 This repository merges the six original repositories of the [Children of Gazimba](https://github.com/children-of-gazimba) organisation: companion-qt-tool (`app/`), companion-qt-sockets (`libs/sockets/`), companion-qtuio (`libs/qtuio/`), companion-db-utility (`db/`), companion-sqlalchemy-models (`db/database/`) and companion-db-migrations (`db/migrations/`). Their commits and authors are kept, from the `develop` line of each repository.
 
-**The original history was culled for security before publishing.** Removed from every commit: a vendored copy of the third-party QtWebApp library, which included a demo private key, any credential files (`*secret.json`, `*.key`, `*.pem`), and local file paths. A few unprofessional resource names and strings were also cleaned up throughout the history. Unmerged feature branches were not carried over. Commit hashes therefore differ from the original repositories, and commits from October 2017 to May 2018, when the app still used QtWebApp, no longer build.
+**The original history was culled for security before publishing.** Removed from every commit: a vendored copy of the third-party QtWebApp library, which included a demo private key, any credential files (`*secret.json`, `*.key`, `*.pem`), and local file paths. A few unprofessional resource names and strings were also cleaned up throughout the history, and commit email addresses were replaced by GitHub noreply addresses. Unmerged feature branches were not carried over. Commit hashes therefore differ from the original repositories, and commits from October 2017 to May 2018, when the app still used QtWebApp, no longer build.
 
 ## Status and help wanted
 
