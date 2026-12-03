@@ -19,8 +19,8 @@ QT       += core \
             concurrent
             #webenginewidgets
 
-include(../sockets/src/companion-qt-sockets.pri)
-include(../qtuio/src/companion-qtuio.pri)
+include(../../libs/sockets/src/companion-qt-sockets.pri)
+include(../../libs/qtuio/src/companion-qtuio.pri)
 
 SOURCES += main.cpp \
     main_window.cpp \
