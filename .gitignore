@@ -1,37 +1,40 @@
-*.Debug
-*.Release
-*.db
-*.pyc
-dsamediacontrolkit.db
-dsa_media_control_kit.db
-pip-selfcheck.json
-
-*.o
-*.exe
-*.user
-
-TestSounds/
-TestProjects/
-*.mp3
-*.wav
-*.ogg
-*.wma
-
-# exclude version dependent qt build dirs (e.g. build-DsaMediaControlKit-Desktop_Qt_5_6_0_MinGW_32bit-Debug)
+# build output
 /build*/
 app/build*/
+build-*/
+Makefile*
+.qmake.stash
+*.o
+*.obj
+*.exe
+*.dll
+release/
+debug/
 
+# Qt Creator and editors
+*.pro.user*
+*.autosave
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
 env/
+.venv*/
 
-# don't include spotify api credentials to git
-app/src/_RES/spotify_credentials.json
-app/src/_RES/pinterest_credentials.json
-
-# empty library database template shipped with the Windows installer
+# databases; the empty template for the installer is tracked
+*.db
 !installer/companion.db
+
+# Spotify API credentials (only used with CONFIG+=spotify); never commit them
+app/src/_RES/spotify_credentials.json
 
 # dev log written by the app
 app/src/_RES/log.txt
 
-# Python virtual environments
-.venv*/
+# local media for testing
+*.mp3
+*.wav
+*.ogg
+*.wma

@@ -55,7 +55,7 @@ void MainWindow::initActions()
 
 void MainWindow::initMenuBar()
 {
-    // add actions from DsaMediaControlKit
+    // add actions from CompanionWidget
     menuBar()->addActions(companion_->getMenu()->actions());
 
     // add MainWindow actions

@@ -1,30 +1,43 @@
 # Third-party notices
 
-Companion's own code is under the MIT licence ([LICENSE](LICENSE)). The source and the Windows binary also contain the following third-party software.
+Companion's own code is under the MIT licence ([LICENSE](LICENSE)). The source and the Windows binary also contain the third-party software below. The full licence texts are in [licenses/](licenses/), which every binary build includes.
 
-## Qt 5.15.2
+## In the Windows binary
 
-The Windows binary ships these Qt libraries and plugins unmodified, as separate DLLs: Qt5Core, Qt5Gui, Qt5Widgets, Qt5Multimedia, Qt5Network, Qt5NetworkAuth, Qt5Sql, Qt5Svg and plugins (platforms, imageformats, iconengines, styles, audio, mediaservice, playlistformats, bearer, sqldrivers), plus ANGLE (libEGL, libGLESv2), d3dcompiler_47 and opengl32sw (Mesa llvmpipe).
+### Qt 5.15.2
 
-- Licence: GNU Lesser General Public License v3 (LGPL-3.0), <https://www.gnu.org/licenses/lgpl-3.0.html>. Some bundled components carry additional permissive licences, listed at <https://doc.qt.io/qt-5/licenses-used-in-qt.html>.
+The binary ships these Qt libraries unmodified, as separate DLLs that you may replace with your own build of Qt 5.15: Qt5Core, Qt5Gui, Qt5Widgets, Qt5Multimedia, Qt5Network, Qt5Sql, Qt5Svg, and the plugins in `platforms`, `imageformats`, `iconengines`, `styles`, `audio`, `mediaservice`, `playlistformats`, `bearer` and `sqldrivers` (SQLite only).
+
+- Licence: GNU Lesser General Public License v3 ([licenses/LGPL-3.0.txt](licenses/LGPL-3.0.txt), which builds on [licenses/GPL-3.0.txt](licenses/GPL-3.0.txt)).
 - Copyright (C) The Qt Company Ltd. and other contributors.
-- Source code: <https://download.qt.io/archive/qt/5.15/5.15.2/single/>. Because the libraries are dynamically linked, you may replace them with your own build of Qt 5.15.
+- Third-party code inside these Qt libraries (zlib, PCRE2, HarfBuzz, FreeType, libpng, libjpeg-turbo, libtiff, libwebp, SQLite, double-conversion, MD4C, TinyCBOR and others), each with its copyright and licence text: [licenses/Qt-third-party.txt](licenses/Qt-third-party.txt), generated from Qt's own `qt_attribution.json` files.
+- Corresponding source code: <https://download.qt.io/archive/qt/5.15/5.15.2/single/> (`qt-everywhere-src-5.15.2`). The binary was built from that release without changes.
 
-## Qt TUIO and OSC sources (libs/qtuio/src)
+Builds made with `-Spotify` (CONFIG+=spotify) also link Qt Network Authorization, which Qt 5 licenses under the GPL-3.0 only; such a binary is GPL-3.0 as a whole. The default build and the published installer do not include it.
 
-`qoscbundle*`, `qoscmessage*`, `qtuio_p.h`, `qtuiocursor_p.h` and `qtuiotoken_p.h` are adapted from the TUIO touch plugin of the Qt Toolkit.
+### MinGW-w64 runtime
 
-- Copyright (C) 2014 Robin Burchell, (C) 2016 The Qt Company Ltd.
-- Licence: LGPL-3.0, or GPL-2.0 / GPL-3.0, as stated in each file's header.
+The binary ships `libgcc_s_seh-1.dll`, `libstdc++-6.dll` and `libwinpthread-1.dll` from MinGW-w64 8.1.
 
-## MinGW-w64 runtime
+- libgcc and libstdc++: GNU GPL v3 with the GCC Runtime Library Exception ([licenses/GCC-runtime-exception-3.1.txt](licenses/GCC-runtime-exception-3.1.txt)), which allows distributing them with programs under any licence.
+- winpthreads: MIT and BSD-style licences ([licenses/winpthreads.txt](licenses/winpthreads.txt)).
 
-The Windows binary ships `libgcc_s_seh-1.dll`, `libstdc++-6.dll` and `libwinpthread-1.dll` from MinGW-w64 8.1.
+## In the source (and compiled into the binary)
 
-- libgcc and libstdc++: GNU GPL v3 with the GCC Runtime Library Exception, <https://www.gnu.org/licenses/gcc-exception-3.1.html>.
-- winpthreads: MIT and BSD-style licences, <https://sourceforge.net/p/mingw-w64/mingw-w64/ci/master/tree/mingw-w64-libraries/winpthreads/COPYING>.
+### Qt TUIO and OSC code (libs/qtuio/src)
 
-## Build and database tools (not shipped in the binary)
+`qoscbundle*`, `qoscmessage*`, `qtuiohandler*`, `qtuio_p.h`, `qtuiocursor_p.h`, `qtuiotoken_p.h` and `qtuioblob_p.h` are derived from the TUIO touch plugin of the Qt Toolkit.
+
+- Copyright (C) 2014 Robin Burchell, (C) 2016 The Qt Company Ltd., and modifications by the Companion contributors.
+- Licence: LGPL-3.0, or GPL-2.0 / GPL-3.0, as stated in each file's header ([licenses/](licenses/)).
+
+### Material icons (app/src/_RES)
+
+`ic_view_list_24px.svg` and `ic_view_module_24px.svg` are Material Design icons by Google.
+
+- Licence: Apache License 2.0 ([licenses/Apache-2.0.txt](licenses/Apache-2.0.txt)).
+
+## Build and database tools (not in the binary)
 
 - Inno Setup, <https://jrsoftware.org/files/is/license.txt>, builds the installer.
 - SQLAlchemy (MIT) and Alembic (MIT) are used by the scripts in `db/`.

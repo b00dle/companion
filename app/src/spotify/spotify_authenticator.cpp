@@ -1,7 +1,9 @@
 #include "spotify_authenticator.h"
 
 #include <QDesktopServices>
+#ifdef COMPANION_SPOTIFY
 #include <QOAuthHttpServerReplyHandler>
+#endif
 
 #include <QFile>
 #include <QJsonObject>
@@ -14,7 +16,9 @@ SpotifyAuthenticator::SpotifyAuthenticator(QObject *parent)
     : QObject(parent)
     , client_id_()
     , client_secret_()
+#ifdef COMPANION_SPOTIFY
     , spotify_()
+#endif
     , token_()
     , initialized_(false)
 {}
@@ -58,16 +62,26 @@ QString SpotifyAuthenticator::getToken() const {
 }
 
 void SpotifyAuthenticator::grant() {
+#ifdef COMPANION_SPOTIFY
     if(!initialized_)
         init();
     spotify_.grant();
+#else
+    QMessageBox b;
+    b.setText("This build of Companion has no Spotify support.\n"
+              "Build it with CONFIG+=spotify and your own Spotify credentials (see SETUP.md).");
+    b.exec();
+#endif
 }
 
 void SpotifyAuthenticator::onAccessGranted() {
+#ifdef COMPANION_SPOTIFY
     token_ = spotify_.token();
     emit accessGranted();
+#endif
 }
 
+#ifdef COMPANION_SPOTIFY
 void SpotifyAuthenticator::init()
 {
     loadCredentials();
@@ -94,3 +108,9 @@ void SpotifyAuthenticator::init()
 
     initialized_ = true;
 }
+#else
+void SpotifyAuthenticator::init()
+{
+    initialized_ = true;
+}
+#endif

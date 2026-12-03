@@ -45,7 +45,7 @@ void SpotifyTile::paint(QPainter *painter, const QStyleOptionGraphicsItem* optio
                 (int) p_rect.y(),
                 (int) p_rect.width(),
                 (int) p_rect.height(),
-                *Resources::Lib::PX_SPUNGIFY
+                *Resources::Lib::PX_STREAMING_TILE
             );
         }
         else {

@@ -104,4 +104,4 @@ private:
     DatabaseHandler* db_handler_;
 };
 
-#endif // DSAMEDIACONTROLKIT_H
+#endif // COMPANION_WIDGET_H

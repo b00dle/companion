@@ -203,8 +203,7 @@ void TuioControlPanel::onTokenFieldSelected(const QModelIndex &idx)
 void TuioControlPanel::onRegisterCursorTracker()
 {
     QMessageBox b;
-    b.setText(QString(Q_FUNC_INFO) + " @ line " + QString::number(__LINE__));
-    b.setInformativeText("TODO register cursor tracker");
+    b.setText("Registering cursor trackers is not implemented.");
     b.setModal(false);
     b.exec();
 }
@@ -236,8 +235,7 @@ void TuioControlPanel::onRegisterTokenTracker()
 void TuioControlPanel::onRegisterBlobTracker()
 {
     QMessageBox b;
-    b.setText(QString(Q_FUNC_INFO) + " @ line " + QString::number(__LINE__));
-    b.setInformativeText("TODO register blob tracker");
+    b.setText("Registering blob trackers is not implemented.");
     b.setModal(false);
     b.exec();
 }

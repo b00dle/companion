@@ -1,8 +1,10 @@
 #ifndef SPOTIFY_AUTHENTICATOR_H
 #define SPOTIFY_AUTHENTICATOR_H
 
-#include <QOAuth2AuthorizationCodeFlow>
 #include <QObject>
+#ifdef COMPANION_SPOTIFY
+#include <QOAuth2AuthorizationCodeFlow>
+#endif
 
 class SpotifyAuthenticator : public QObject
 {
@@ -28,7 +30,9 @@ private:
 
     QString client_id_;
     QString client_secret_;
+#ifdef COMPANION_SPOTIFY
     QOAuth2AuthorizationCodeFlow spotify_;
+#endif
     QString token_;
     bool initialized_;
 };

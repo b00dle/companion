@@ -15,19 +15,23 @@ QT       += core \
             widgets \
             sql \
             network \
-            networkauth \
             concurrent
             #webenginewidgets
+
+# Spotify login uses Qt Network Authorization, which Qt 5 licenses under the GPL-3.0 only.
+# Off by default, so release binaries link only LGPL Qt modules. Enable with: qmake CONFIG+=spotify
+# (needs _RES/spotify_credentials.json; a binary built this way is GPL-3.0 as a whole).
+spotify {
+    QT += networkauth
+    DEFINES += COMPANION_SPOTIFY
+    RESOURCES += _RES/spotify.qrc
+}
 
 include(../../libs/sockets/src/companion-qt-sockets.pri)
 include(../../libs/qtuio/src/companion-qtuio.pri)
 
 SOURCES += main.cpp \
     main_window.cpp \
-    _TEST/audio_widget.cpp \
-    _TEST/content_browser.cpp \
-    _TEST/multi_track_media_player.cpp \
-    _TEST/player_controls.cpp \
     db/core/sqlite_wrapper.cpp \
     db/model/category_tree_model.cpp \
     db/model/sound_file_table_model.cpp \
@@ -109,10 +113,6 @@ SOURCES += main.cpp \
     json/json_mime_data_parser.cpp
 
 HEADERS  += main_window.h \
-    _TEST/audio_widget.h \
-    _TEST/content_browser.h \
-    _TEST/multi_track_media_player.h \
-    _TEST/player_controls.h \
     db/core/sqlite_wrapper.h \
     db/model/category_tree_model.h \
     db/model/sound_file_table_model.h \
@@ -199,5 +199,4 @@ RESOURCES += \
 
 RC_FILE = companion.rc
 
-OTHER_FILES += _RES/webapp1.ini
 

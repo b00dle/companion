@@ -20,6 +20,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Exception: the files in libs/qtuio/src that carry a Qt Toolkit licence header
-(qoscbundle*, qoscmessage*, qtuio_p.h, qtuiocursor_p.h, qtuiotoken_p.h) are
-licensed under the terms stated in those headers (LGPL-3.0 or GPL-2.0/3.0).
+Exceptions, under their own licences (see THIRD_PARTY_NOTICES.md and licenses/):
+- libs/qtuio/src: qoscbundle*, qoscmessage*, qtuiohandler*, qtuio_p.h,
+  qtuiocursor_p.h, qtuiotoken_p.h and qtuioblob_p.h are derived from the Qt
+  Toolkit and licensed as stated in their headers (LGPL-3.0 or GPL-2.0/3.0).
+- app/src/_RES: ic_view_list_24px.svg and ic_view_module_24px.svg are Material
+  Design icons by Google, licensed under the Apache License 2.0.
